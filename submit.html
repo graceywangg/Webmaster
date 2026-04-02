@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Submit Resource - West Windsor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="icon" type="image/png" href="images/logo-pic.png">
+</head>
+<body>
+  <nav>
+  <div class="logo">West Windsor Community Hub</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="directory.html">Directory</a></li>
+    <li><a href="highlights.html">Highlights</a></li>
+    <li><a href="submit.html" class="active">Submit</a></li>
+  </ul>
+</nav>
+
+  <div class="container" role="main">
+    <h1>Submit a New Community Resource</h1>
+
+    <form id="resourceForm" onsubmit="submitResource(event)" aria-label="Submit a new community resource form">
+      <label for="name">Resource Name <span aria-hidden="true" style="color:#0066cc;">*</span></label>
+      <input type="text" id="name" required aria-required="true" aria-describedby="nameHelp" />
+      <small id="nameHelp" style="color:#666;">Enter the name of the resource</small>
+
+      <label for="category">Category <span aria-hidden="true" style="color:#0066cc;">*</span></label>
+      <select id="category" required aria-required="true" aria-describedby="catHelp">
+        <option value="">Choose category</option>
+        <option value="Health & Wellness">Health & Wellness</option>
+        <option value="School Support">School Support</option>
+        <option value="Nonprofits">Nonprofits</option>
+        <option value="Senior Services">Senior Services</option>
+        <option value="Youth & Family">Youth & Family</option>
+        <option value="Crisis Support">Crisis Support</option>
+        
+      </select>
+      <small id="catHelp" style="color:#666;">Select the category of the resource</small>
+
+      <label for="description">Description <span aria-hidden="true" style="color:#0066cc;">*</span></label>
+      <textarea id="description" rows="3" required aria-required="true" aria-describedby="descHelp"></textarea>
+      <small id="descHelp" style="color:#666;">Brief description of the resource</small>
+
+      <label for="contact">Contact Info <span aria-hidden="true" style="color:#0066cc;">*</span></label>
+      <input
+        type="text"
+        id="contact"
+        required
+        aria-required="true"
+        placeholder="Phone, email or website"
+        aria-describedby="contactHelp"
+      />
+      <small id="contactHelp" style="color:#666;">How to reach this resource</small>
+
+      <label for="address">Address / Location</label>
+      <input type="text" id="address" aria-describedby="addressHelp" />
+      <small id="addressHelp" style="color:#666;">Physical location (optional)</small>
+
+      <label for="hours">Operating Hours</label>
+      <input
+        type="text"
+        id="hours"
+        placeholder="e.g. Mon-Fri 9am–5pm"
+        aria-describedby="hoursHelp"
+      />
+      
+
+      <button type="submit" aria-label="Submit resource">Submit Resource</button>
+    </form>
+    <p id="formMessage" role="alert" aria-live="polite" style="margin-top:15px;"></p>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

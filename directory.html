@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>West Windsor Community Hub - Directory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+  <link rel="icon" type="image/png" href="images/logo-pic.png">
+</head>
+<body>
+  <!-- Nav -->
+  <nav>
+    <div class="logo">West Windsor Community Hub</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="directory.html" class="active">Directory</a></li>
+      <li><a href="highlights.html">Highlights</a></li>
+      <li><a href="submit.html">Submit</a></li>
+    </ul>
+  </nav>
+
+  <!-- Container -->
+  <div class="container">
+    <!-- Filters -->
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+      <option value="Youth & Family">Youth & Family</option>
+      <option value="Seniors">Seniors</option>
+      <option value="Community Services">Community Services</option>
+      <option value="Emergency Services">Emergency Services</option>
+      <option value="Health & Wellness">Health & Wellness</option>
+    </select>
+
+    <input type="text" id="search" placeholder="Search resources...">
+
+    <div class="grid" id="resourceGrid">
+      <!-- Resource Cards -->
+      <div class="resource-card" 
+           data-name="Friends of the West Windsor Library"
+           data-desc="Friends of the West Windsor Library is a New Jersey 501(C)(3) nonprofit corporation founded in 1981. It supports the West Windsor Library through the participation of neighborhood volunteers that spread awareness and raise funds for the library. Individuals above the age of 13 are able to join this corporation as volunteers. Its funding is sourced from charitable donations."
+           data-contact="Email: friendsofthewestwindsorlibrary@gmail.com
+Phone: 609-799-0462"
+           data-category="Youth & Family"
+           data-img="images/fowwl+logo.webp"
+           data-website="https://fowwl.org/team">
+        <img src="images/fowwl+logo.webp" alt="West Windsor Library">
+        <h3>Friends of the West Windsor Library</h3>
+        <p>Youth & Family</p>
+      </div>
+
+      <div class="resource-card" 
+           data-name="Friends of West Windsor Senior Citizens(FOWWSC)"
+           data-desc="Friends of West Windsor Senior Citizens is a New Jersey 501(C)(3) nonprofit corporation. The purpose of FOWWSC is to raise funds to acquire facilities and materials to improve the quality of life for senior citizens in West Windsor Township. They also work toward raising public awareness of the seniors’ contributions to the community."
+           data-contact="Email: fowwsc@gmail.com
+Phone: 609-799-9068"
+           data-category="Seniors"
+           data-img="images/fowwsc.avif"
+           data-website="https://www.friendsofwestwindsorseniors.org/about">
+        <img src="images/fowwsc.avif" alt="FOWWSC">
+        <h3>Friends of West Windsor Senior Citizens</h3>
+        <p>Seniors</p>
+      </div>
+
+      <div class="resource-card"
+           data-name="West Windsor Community Farmers' Market (WWCFM)"
+           data-desc="West Windsor Community Farmers’ Market is a New Jersey 501(C)(3) nonprofit organization. Its purpose is to create opportunities for farmers to sell their organic and conventionally grown produce and cultivate a welcoming environment. The WWCFM is a Garden State Good Food Network partner, which means that individuals using SNAP/EBT benefits can receive food assistance there."
+           data-contact="Email: manager@westwindsorfarmersmarket.org
+Phone: 609-913-7581"
+           data-category="Community Services"
+           data-img="images/farmers.jpg"
+           data-website="https://www.westwindsorfarmersmarket.org/">
+        <img src="images/farmers.jpg" alt="WWCFM">
+        <h3>West Windsor Community Farmers' Market</h3>
+        <p>Community Services</p>
+      </div>
+
+      <div class="resource-card"
+           data-name="Princeton Area Junior Womans' Club (PAJWC)"
+           data-desc="Princeton Area Junior Woman’s Club is a chapter of the New Jersey Federation of Woman’s Clubs, the largest woman’s volunteer service organization in New Jersey. The PAJWC is composed of women who want to create a welcoming environment and contribute their time and energy to helping others."
+           data-contact="Email: princetonawc@gmail.com"
+           data-category="Community Services"
+           data-img="images/pjwc.jpg"
+           data-website="https://pajwc.blogspot.com/">
+        <img src="images/pjwc.jpg" alt="PAJWC">
+        <h3>Princeton Area Junior Woman's Club</h3>
+        <p>Community Services</p>
+      </div>
+
+      <div class="resource-card"
+           data-name="West Windsor Bicycle & Pedestrian Alliance (WWBPA)"
+           data-desc="West Windsor Bicycle and Pedestrian Alliance is a New Jersey 501(C)(3) nonprofit and nonpartisan organization established in 2006. The WWBPA is dedicated to making the community safer for bicyclists and walkers by advocating for the installment of more sidewalks, bike lanes, and safe crossings."
+           data-contact="Email: wwbikeped@gmail.com"
+           data-category="Community Services"
+           data-img="images/wwbpa.jpg"
+           data-website="https://wwbpa.org">
+        <img src="images/wwbpa.webp" alt="WWBPA">
+        <h3>West Windsor Bicycle & Pedestrian Alliance</h3>
+        <p>Community Services</p>
+      </div>
+
+      <div class="resource-card"
+           data-name="West Windsor Volunteer Fire Company (WWVFC)"
+           data-desc="West Windsor Volunteer Fire Company is a 100% all volunteer fire department, whose members undergo the same training as career firefighters. The volunteers are alert 24/7, every day of the year."
+           data-contact="Phone: 609-799-3311"
+           data-category="Emergency Services"
+           data-img="images/wwvfc.webp"
+           data-website="https://www.westwindsorfire.com/our-history">
+        <img src="images/wwvfc.webp" alt="WWVFC">
+        <h3>West Windsor Volunteer Fire Company</h3>
+        <p>Emergency Services</p>
+      </div>
+
+      <div class="resource-card"
+           data-name="Work First NJ Program"
+           data-desc="Work First New Jersey is a cash assistance program which provides monthly cash, child care, job search and readiness, and short-term housing support for New Jersey residents who are eligible."
+           data-contact=""
+           data-category="Health & Wellness"
+           data-img="images/workfirst.jpeg"
+           data-website="https://www.nj.gov/humanservices/wfnj/">
+        <img src="images/workfirst.jpeg" alt="Work First NJ">
+        <h3>Work First NJ Program</h3>
+        <p>Health & Wellness</p>
+      </div>
+
+      <div class="resource-card"
+           data-name="Homeless Hotline"
+           data-desc="New Jersey’s Homeless Hotline provides 24/7 free and confidential assistance for housing, shelter, and emergencies. They focus on breaking the cycle of homelessness."
+           data-contact="Phone: 211"
+           data-category="Emergency Services"
+           data-img="images/hotline.jpeg"
+           data-website="https://nj211.org/initiative/state-homeless-hotline">
+        <img src="images/hotline.jpeg" alt="Homeless Hotline">
+        <h3>Homeless Hotline</h3>
+        <p>Emergency Services</p>
+      </div>
+
+      <div class="resource-card"
+           data-name="Youth Envisioning Success Program (YESP)"
+           data-desc="The YES Program provides intensive case management for TANF recipients aged 18-24. Assistance with career exploration and planning are provided with the goal of securing stable employment."
+           data-contact=""
+           data-category="Youth & Family"
+           data-img="imates/phone.jpeg"
+           data-website="">
+        <img src="images/phone.jpeg" alt="Youth Envisioning Success Program">
+        <h3>Youth Envisioning Success Program (YESP)</h3>
+        <p>Youth & Family</p>
+      </div>
+
+      <div class="resource-card"
+           data-name="General Senior Services"
+           data-desc="The West Windsor Senior Citizen Center is located in Princeton Junction and is dedicated to providing essential social services and programs tailored for the senior community."
+           data-contact="Email: seniorcenter@westwindsortwp.com
+Phone: 609-799-9068"
+           data-category="Seniors"
+           data-img="images/seniors.JPG"
+           data-website="">
+           <img src="images/seniors.JPG" alt="Senior Center">
+        <h3>General Senior Services</h3>
+        <p>Seniors</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const searchInput = document.getElementById('search');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const resourceCards = Array.from(document.getElementById('resourceGrid').children);
+
+    // Fade-in effect on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, { threshold: 0.1 });
+    resourceCards.forEach(card => observer.observe(card));
+
+    // Filter function
+    function filterResources() {
+      const query = searchInput.value.toLowerCase();
+      const category = categoryFilter.value;
+
+      resourceCards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const cardCategory = card.dataset.category;
+        const matchesName = name.includes(query);
+        const matchesCategory = !category || cardCategory === category;
+        card.style.display = (matchesName && matchesCategory) ? 'flex' : 'none';
+      });
+    }
+    searchInput.addEventListener('input', filterResources);
+    categoryFilter.addEventListener('change', filterResources);
+
+    // Click resource → go to resource.html
+    resourceCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const params = new URLSearchParams({
+          name: card.dataset.name,
+          contact: card.dataset.contact,
+          desc: card.dataset.desc,
+          img: card.dataset.img,
+          website: card.dataset.website
+        });
+        window.location.href = `resource.html?${params.toString()}`;
+      });
+    });
+  </script>
+</body>
+</html>

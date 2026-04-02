@@ -1,0 +1,392 @@
+/* --------------------------------------------------
+   GLOBAL RESET & BASE
+-------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Raleway', sans-serif;
+  background: #f0f8ff;
+  color: #0a2342;
+  line-height: 1.6;
+  padding-top: 70px;
+  animation: fadeInBody 0.6s ease;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+a {
+  color: #0066cc;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+a:hover {
+  color: #004999;
+}
+
+/* --------------------------------------------------
+   NAVBAR
+-------------------------------------------------- */
+nav {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+nav .logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #0066CC;
+  transition: 0.3s ease;
+}
+
+nav .logo:hover {
+  transform: scale(1.05);
+}
+
+nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #004080;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 4px;
+  transition: 0.3s ease;
+}
+
+/* FIXED UNDERLINE */
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #0066CC;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+/* --------------------------------------------------
+   CONTAINER
+-------------------------------------------------- */
+.container {
+  max-width: 900px;
+  margin: 120px auto 60px auto;
+  padding: 30px 40px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------
+   HEADINGS
+-------------------------------------------------- */
+h1, h2, h3 {
+  color: #004999;
+  margin-top: 0;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  animation: fadeUp 0.7s ease;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #0066cc;
+  padding-bottom: 8px;
+}
+
+/* --------------------------------------------------
+   DIRECTORY GRID
+-------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+/* Card styling */
+.resource-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: auto;
+  cursor: pointer;
+  transition: 0.35s ease;
+  transform: translateY(0);
+}
+
+/* Hover animation */
+.resource-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 10px 28px rgba(0, 102, 204, 0.25);
+  border: 2px solid #0066cc;
+}
+
+/* Images */
+.resource-card img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  padding: 10px;
+  transition: 0.3s ease;
+}
+
+.resource-card:hover img {
+  filter: drop-shadow(0 0 8px rgba(0, 102, 204, 0.35));
+}
+
+/* Text */
+.resource-card h3 {
+  font-size: 1.25rem;
+  color: #004080;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+.resource-card:hover h3 {
+  color: #0066cc;
+}
+
+.resource-card p {
+  font-weight: 600;
+  color: #0066cc;
+  opacity: 0.85;
+  transition: 0.3s ease;
+}
+
+.resource-card:hover p {
+  opacity: 1;
+}
+
+/* --------------------------------------------------
+   HIGHLIGHTS SLIDESHOW
+-------------------------------------------------- */
+.slide {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  display: none;
+}
+
+.slide.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.controls {
+  margin-top: 30px;
+  position: relative;
+  height: 50px;
+}
+
+.prev-btn {
+  position: absolute;
+  left: 0;
+}
+
+.next-btn {
+  position: absolute;
+  right: 0;
+}
+
+.btn {
+  background: #0066CC;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: #004080;
+  transform: scale(1.05);
+}
+
+/* Progress bar */
+.progress-container {
+  margin-top: 30px;
+  width: 100%;
+  height: 6px;
+  background: #dbe9ff;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 25%;
+  background: #0066CC;
+  transition: width 0.4s ease;
+}
+
+/* --------------------------------------------------
+   FORM STYLING
+-------------------------------------------------- */
+form {
+  text-align: left;
+  max-width: 700px;
+  margin: 0 auto;
+  padding-top: 10px;
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  color: #004080;
+}
+
+form small {
+  display: block;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  color: #666;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 2px solid #c7d6ea;
+  background: #ffffff;
+  transition: 0.3s ease;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #0066cc;
+  box-shadow: 0 0 10px rgba(0, 102, 204, 0.25);
+}
+
+form button[type="submit"] {
+  margin-top: 25px;
+  width: 100%;
+  max-width: 260px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  background: #0066cc;
+  color: white;
+  font-weight: 700;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+form button[type="submit"]:hover {
+  background: #004999;
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------- */
+@media (max-width: 600px) {
+  nav ul {
+    gap: 1rem;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* -----------------------------------------
+   IMPROVED CIRCLE ANIMATION (Home Page)
+----------------------------------------- */
+
+.circle-anim {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #dbe9ff, #bcd7ff);
+  box-shadow: 0 8px 25px rgba(0, 102, 204, 0.25);
+  animation: floatCircle 6s ease-in-out infinite, glowPulse 3.5s ease-in-out infinite;
+  margin: 0 auto;
+}
+
+/* Smooth floating motion */
+@keyframes floatCircle {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-18px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Soft breathing glow */
+@keyframes glowPulse {
+  0%   { box-shadow: 0 8px 25px rgba(0, 102, 204, 0.25); }
+  50%  { box-shadow: 0 12px 35px rgba(0, 102, 204, 0.35); }
+  100% { box-shadow: 0 8px 25px rgba(0, 102, 204, 0.25); }
+}
+
+/* Optional: subtle rotation for extra polish */
+.circle-anim.rotate {
+  animation: floatCircle 6s ease-in-out infinite,
+             glowPulse 3.5s ease-in-out infinite,
+             slowSpin 18s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+

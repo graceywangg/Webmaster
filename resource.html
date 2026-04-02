@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Body & container */
+    body { font-family: 'Raleway', sans-serif; background:#f4f9ff; margin:0; padding:0; }
+    .container { max-width:900px; margin:100px auto 50px auto; padding:0 20px; }
+    
+    /* Nav Bar consistent with other pages */
+    nav { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.1); height:70px; display:flex; align-items:center; justify-content:space-between; padding:0 2rem; position:fixed; width:100%; z-index:1000; }
+    nav .logo { font-weight:700; font-size:1.5rem; color:#0066CC; }
+    nav ul { list-style:none; display:flex; gap:2rem; margin:0; padding:0; }
+    nav li a { text-decoration:none; font-weight:600; color:#004080; position:relative; }
+    nav li a::after { content:""; position:absolute; bottom:6px; left:0; width:0%; height:2px; background:#0066CC; transition:width 0.3s; border-radius:1px; }
+    nav li a:hover::after, nav li a.active::after { width:100%; }
+
+    /* Resource header */
+    .resource-header { display:flex; flex-direction:column; align-items:center; margin-bottom:25px; }
+    .resource-header img { max-width:300px; width:100%; border-radius:12px; margin-bottom:20px; }
+    .resource-header h1 { font-size:1.8rem; color:#004080; margin-bottom:10px; text-align:center; }
+    .resource-desc { font-size:1rem; color:#0A2342; margin-bottom:20px; line-height:1.6; }
+    
+    /* Contact info */
+    .resource-contact { margin-bottom:20px; }
+    .resource-contact p { margin:6px 0; font-size:1rem; color:#004080; cursor:pointer; }
+    .resource-contact p:hover { text-decoration:underline; }
+    .website-link { color:#0066CC; text-decoration:none; font-weight:600; }
+    .website-link:hover { text-decoration:underline; }
+
+    /* Back button */
+    .back-btn { display:inline-block; background:#0066CC; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:600; transition:background 0.3s; }
+    .back-btn:hover { background:#004080; }
+  </style>
+
+  <link rel="icon" type="image/png" href="images/logo-pic.png">
+</head>
+<body>
+
+  <!-- Nav Bar -->
+  <nav>
+    <div class="logo">WW-P Community Hub</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="directory.html" class="active">Directory</a></li>
+      <li><a href="highlights.html">Highlights</a></li>
+      <li><a href="submit.html">Submit</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="resource-header" id="resourceHeader">
+      <img id="resourceImg" src="" alt="" style="display:none;">
+      <h1 id="resourceName"></h1>
+      <div class="resource-desc" id="resourceDesc"></div>
+    </div>
+
+    <div class="resource-contact" id="resourceContact"></div>
+
+    <a href="directory.html" class="back-btn">Back to Directory</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name') || '';
+    const desc = params.get('desc') || '';
+    const contact = params.get('contact') || '';
+    const img = params.get('img') || '';
+    const website = params.get('website') || '';
+
+    document.getElementById('resourceName').textContent = name;
+    document.getElementById('resourceDesc').textContent = desc;
+
+    if(img) {
+      const imgEl = document.getElementById('resourceImg');
+      imgEl.src = img;
+      imgEl.alt = name;
+      imgEl.style.display = 'block';
+    }
+
+    const contactContainer = document.getElementById('resourceContact');
+    if(contact) {
+      const lines = contact.split('\n');
+      lines.forEach(line => {
+        line = line.trim();
+        if(line.startsWith('Email:')) {
+          const email = line.replace('Email:','').trim();
+          const p = document.createElement('p');
+          p.innerHTML = `Email: <a href="mailto:${email}">${email}</a>`;
+          contactContainer.appendChild(p);
+        }
+        else if(line.startsWith('Phone:')) {
+          const phone = line.replace('Phone:','').trim();
+          const p = document.createElement('p');
+          p.innerHTML = `Phone: <a href="tel:${phone}">${phone}</a>`;
+          contactContainer.appendChild(p);
+        }
+      });
+    }
+
+    if(website) {
+      const p = document.createElement('p');
+      p.innerHTML = `Website: <a href="${website}" target="_blank" class="website-link">${website}</a>`;
+      contactContainer.appendChild(p);
+    }
+  </script>
+</body>
+</html>

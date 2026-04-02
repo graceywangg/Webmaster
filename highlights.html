@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>West Windsor Community Hub - Highlights</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/logo-pic.png">
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">West Windsor Community Hub</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="directory.html">Directory</a></li>
+    <li><a href="highlights.html" class="active">Highlights</a></li>
+    <li><a href="submit.html">Submit</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <h1>Community Highlights</h1>
+
+  <!-- SLIDE 1 -->
+  <div class="slide active">
+    <h2>Friends of West Windsor Senior Citizens</h2>
+    <p>
+      The FOWWSC has successfully raised funding to provide the seniors of West Windsor-Plainsboro with access to auditory and visual equipment, transport wheelchairs, handrails in front of the Senior center, and memorials to deceased community members. This organization has several operating committees to guide its activities, such as a nominating committee, program committee, artists and scholars committee, and IT committee. Needless to say, the FOWWSC are highly devoted to achieve the purposes of the organization.
+    </p>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide">
+    <h2>West Windsor Community Farmers' Market</h2>
+    <p>
+      The WWFCM was voted the Top Celebrated Market in New Jersey and a Top 100 Most Celebrated Market Nationwide, in American Farmland Trust’s I Love My Farmers Market Contest. They provide non-farm vendors with the opportunity to market their goods as well, helping local artists support themselves. The WWFCM plays a vital role in connecting residents with fresh, locally sourced produce while fostering a strong sense of community. It creates a welcoming environment and supports accessibility through SNAP/EBT programs, ensuring that healthy food options are available to a broader population.
+    </p>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide">
+    <h2>West Windsor Bicycle & Pedestrian Alliance</h2>
+    <p>
+      The WWBPA has paid for bicycle racks, has published a bike/walk map of West Windsor, and developed educational programs to further the safety in the community. They provide guides on recommended, safe trails for walkers and news on developments that concern pedestrian safety. Some key achievements include the successful advocacy for new pedestrian crossing on Clarksville Road to Village Shops, which improved traffic calming measures; the participation in various school events and school safety programs; and the successful campaign in increasing the town’s budget on safety measures.
+    </p>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide">
+    <h2>West Windsor Volunteer Fire Company</h2>
+    <p>
+      The WWVFC has been around since 1921 and protects over 27,000 local residents. Station 43 responds to over 500 calls per year, including structure fires and motor vehicle accidents. The combined department is composed of 35 active volunteers and 2 career firefighters who assist the station. Aside from emergency response, the WWVFC also offers periodic community health events, such as blood drives that are held at the firehouse. The organization has been a key player in maintaining the safety of the community. On the evening of October 12th, 2025, the West Windsor Volunteer Fire Company was called for emergency response to attend to a house fire. The crew quickly discovered the location of the fire and provided a prompt response, which led to quick deescalation and minimal damage to the property.
+    </p>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <button class="btn prev-btn">← Prev</button>
+    <button class="btn next-btn">Next →</button>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const progressBar = document.getElementById('progressBar');
+  const prevBtn = document.querySelector('.prev-btn');
+  const nextBtn = document.querySelector('.next-btn');
+
+  function showSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+
+    progressBar.style.width = ((index + 1) / slides.length) * 100 + "%";
+
+    /* FIX: no flicker — use display instead of visibility */
+    prevBtn.style.display = index === 0 ? "none" : "inline-block";
+    nextBtn.style.display = index === slides.length - 1 ? "none" : "inline-block";
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (current > 0) {
+      current--;
+      showSlide(current);
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (current < slides.length - 1) {
+      current++;
+      showSlide(current);
+    }
+  });
+
+  showSlide(current);
+});
+</script>
+
+</body>
+</html>
